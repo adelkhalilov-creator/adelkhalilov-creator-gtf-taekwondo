@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05060c">
-<title>GTF TAEKWONDO 4.0 — JUDGES</title>
+<title>GTF TAEKWONDO 5.0 — JUDGES</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
 html,body{width:100%;height:100%;overflow:hidden;background:#05060c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
@@ -64,10 +64,10 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
   transition:transform 0.05s linear;
 }
 
-.pad.right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,2.2vw,12px);pointer-events:auto;}
+.pad.right{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(6px,1.7vw,10px);pointer-events:auto;}
 .btn.action{
-  width:clamp(58px,15.5vw,74px);
-  height:clamp(58px,15.5vw,74px);
+  width:clamp(50px,13.4vw,66px);
+  height:clamp(50px,13.4vw,66px);
   border-radius:50%;
   border:1px solid rgba(255,255,255,.28);
   background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
@@ -96,6 +96,9 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
 .btn.leg.act{background:linear-gradient(160deg,rgba(255,110,110,.58),rgba(200,50,50,.3));box-shadow:0 0 24px rgba(255,100,100,.85);}
 .btn.dg{background:linear-gradient(160deg,rgba(180,140,255,.22),rgba(100,60,200,.08));border-color:rgba(180,140,255,.4);}
 .btn.dg.act{background:linear-gradient(160deg,rgba(180,140,255,.55),rgba(120,70,220,.3));box-shadow:0 0 24px rgba(170,130,255,.85);}
+.btn.spin{background:linear-gradient(160deg,rgba(255,170,80,.24),rgba(200,90,20,.10));border-color:rgba(255,180,90,.45);}
+.btn.spin.act{background:linear-gradient(160deg,rgba(255,180,90,.6),rgba(230,110,30,.32));box-shadow:0 0 24px rgba(255,160,70,.85);}
+.btn.spin .emo{font-size:clamp(17px,5vw,24px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));margin-bottom:1px;}
 
 .screen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:24px;background:radial-gradient(circle at 50% 35%,rgba(10,18,36,0.97),rgba(3,5,12,0.99) 70%);
@@ -204,12 +207,16 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 h5 v10 q0 3 2.5 4.5 l6 2.5 v4 l-7.5-3 q-6-2.5-6-9 z"/></svg>
       <span class="lbl">НОГА</span>
     </button>
+    <button class="btn action spin" data-act="spin">
+      <span class="emo">🌪️</span>
+      <span class="lbl">РАЗВОРОТ</span>
+    </button>
   </div>
 </div>
 
 <div class="screen" id="menu" style="display:flex;">
   <div class="title">TAEKWONDO <span>GTF</span></div>
-  <div class="sub">4.0 JUDGES EDITION</div>
+  <div class="sub">5.0 JUDGES EDITION</div>
   <div class="diffwrap">
     <button class="diff sel" data-d="0"><span class="dot"></span>Новичок — Белый пояс</button>
     <button class="diff" data-d="1"><span class="dot"></span>Боец — Синий пояс</button>
@@ -232,7 +239,11 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
     </div>
     <div class="instrow">
       <div class="insticon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 h5 v10 q0 3 2.5 4.5 l6 2.5 v4 l-7.5-3 q-6-2.5-6-9 z"/></svg></div>
-      <div class="insttext"><b>НОГА</b> — тап: <span class="k">Доле-чаги</span> (круговой в корпус). Свайп вперёд: <span class="k">Йоп-чаги</span> (боковой). Свайп вверх: <span class="k">Нэрио-чаги</span> в голову. Свайп назад: <span class="k">Дви-чаги</span> (с разворота).</div>
+      <div class="insttext"><b>НОГА</b> — тап: <span class="k">Доле-чаги</span> в корпус (при сближении — <span class="k">Йоп-чаги</span>). Свайп вперёд: <span class="k">Йоп-чаги</span> — толчковый боковой. Свайп вверх: <span class="k">Нэрио-чаги</span> — рубящий в голову.</div>
+    </div>
+    <div class="instrow">
+      <div class="insticon" style="font-size:15px;">🌪️</div>
+      <div class="insttext"><b>РАЗВОРОТ</b> — тап: <span class="k">Двит-чаги</span> (пяткой с разворота в корпус). Джойстик вверх + кнопка: <span class="k">Панда Доле-чаги</span> (вертушка в голову). Сразу после шага вперёд: <span class="k">Торнадо Доле-чаги</span> — удар в прыжке с вращением на 360°.</div>
     </div>
     <div class="instrow">
       <div class="insticon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 L20 6 V12 Q20 19 12 22 Q4 19 4 12 V6 Z"/></svg></div>
@@ -405,7 +416,7 @@ function resize(){
   cvs.width=Math.max(1,Math.floor(W*DPR));
   cvs.height=Math.max(1,Math.floor(H*DPR));
   cvs.style.width=W+'px'; cvs.style.height=H+'px';
-  PX=Math.min(H/430,W/215);
+  PX=Math.min(H/430,W/215)*1.22;
   buildCrowd();
 }
 window.addEventListener('resize',resize);
@@ -515,6 +526,14 @@ function poseSpin(ph){
   else{const k=easeInOut((ph-0.55)/0.45);thighB=lerp(-1.50,-0.26,k);kneeB=lerp(0.05,0.34,k);thighF=lerp(0.35,0.30,k);kneeF=lerp(0.60,0.50,k);lean=lerp(0.25,0.10,k);upF=lerp(0.40,0.72,k);elF=lerp(1.90,2.02,k);upB=lerp(0.50,0.40,k);elB=lerp(2.00,2.40,k);footF=lerp(2,0,k);}
   return {lean,headTilt:0.0,thighF,kneeF,thighB,kneeB,upF,elF,upB,elB,pelvisX:0,footF};
 }
+function posePanda(ph){
+  let thighB,kneeB,thighF,kneeF,lean,upF,elF,upB,elB,footF;
+  if(ph<0.34){const k=easeOut(ph/0.34);thighB=lerp(-0.26,-1.35,k);kneeB=lerp(0.34,2.10,k);thighF=lerp(0.30,0.40,k);kneeF=lerp(0.50,0.70,k);lean=lerp(0.10,0.20,k);upF=lerp(0.72,0.45,k);elF=lerp(2.02,2.00,k);upB=lerp(0.40,0.60,k);elB=lerp(2.40,2.10,k);footF=lerp(0,1.5,k);}
+  else if(ph<0.54){const k=easeOut((ph-0.34)/0.20);thighB=lerp(-1.35,-1.72,k);kneeB=lerp(2.10,0.08,k);thighF=0.40;kneeF=0.70;lean=lerp(0.20,0.38,k);upF=0.40;elF=1.90;upB=0.55;elB=2.00;footF=2;}
+  else{const k=easeInOut((ph-0.54)/0.46);thighB=lerp(-1.72,-0.26,k);kneeB=lerp(0.08,0.34,k);thighF=lerp(0.40,0.30,k);kneeF=lerp(0.70,0.50,k);lean=lerp(0.38,0.10,k);upF=lerp(0.40,0.72,k);elF=lerp(1.90,2.02,k);upB=lerp(0.55,0.40,k);elB=lerp(2.00,2.40,k);footF=lerp(2,0,k);}
+  return {lean,headTilt:0.0,thighF,kneeF,thighB,kneeB,upF,elF,upB,elB,pelvisX:0,footF};
+}
+
 /* ========== SKELETON ========== */
 function computeJoints(p){
   const pelvis={x:p.pelvisX||0,y:-88};
@@ -654,8 +673,11 @@ const ATTACKS={
   bodyPunch:{name:'КОРПУС',dur:0.36,startup:0.10,dmg:6,stam:4,  range:1.05,kind:'punch',hitType:'hand',points:1,poseFn:poseBodyPunch,push:0.26},
   dolryeo:  {name:'ДОЛЁ', dur:0.60,startup:0.24,dmg:9, stam:6,   range:1.5, kind:'kick', hitType:'body',points:2,poseFn:poseDolryeo,  push:0.45,yawPeak:1.05},
   yeop:     {name:'ЙОП',  dur:0.64,startup:0.26,dmg:11,stam:7,   range:1.65,kind:'kick', hitType:'body',points:2,poseFn:poseYeop,     push:0.75,yawPeak:1.45},
-  highKick: {name:'НЭРИО',dur:0.84,startup:0.50,dmg:16,stam:10.5,range:1.6, kind:'kick', hitType:'head',points:3,poseFn:poseHigh,     push:0.55,knockdownChance:0.45,yawPeak:0.55},
-  spinKick: {name:'ДВИ',  dur:0.76,startup:0.30,dmg:13,stam:11,  range:1.55,kind:'kick', hitType:'head',points:3,poseFn:poseSpin,     push:0.60,counter:true,spin:true}
+  highKick: {name:'НЭРИО',dur:0.84,startup:0.50,dmg:16,stam:10.5,range:1.6, kind:'kick', hitType:'head',points:3,poseFn:poseHigh,     push:0.55,knockdownChance:0.45,yawPeak:0.55,jumpY:12},
+  spinKick: {name:'ДВИ',  dur:0.76,startup:0.30,dmg:13,stam:11,  range:1.55,kind:'kick', hitType:'head',points:3,poseFn:poseSpin,     push:0.60,counter:true,spin:true},
+  dwiBody:  {name:'ДВИТ', dur:0.72,startup:0.30,dmg:12,stam:9,  range:1.6, kind:'kick', hitType:'body',points:2,poseFn:poseSpin,     push:0.80,spin:true},
+  panda:    {name:'ПАНДА',dur:0.80,startup:0.34,dmg:15,stam:11, range:1.7, kind:'kick', hitType:'head',points:3,poseFn:posePanda,    push:0.65,counter:true,spin:true,knockdownChance:0.35},
+  tornado:  {name:'ТОРНАДО',dur:0.90,startup:0.42,dmg:14,stam:12,range:1.75,kind:'kick', hitType:'head',points:3,poseFn:posePanda,  push:0.70,spin:true,knockdownChance:0.40,jumpY:30}
 };
 
 /* ========== JUDGES ========== */
@@ -672,7 +694,7 @@ const G={
   slowmo:0,slowFactor:1,shake:0,
   particles:[],popups:[],trail:[],
   count:{active:false,value:0,timer:0,who:null,done:false},
-  difficulty:1,winner:null,endReason:'',paused:false,
+  difficulty:1,winner:null,endReason:'',paused:false,lastFwdStep:-9,
   judgeVerdict:null
 };
 
@@ -732,7 +754,11 @@ function playerAttack(kind,gesture){
     if(gesture==='up') atkId='highKick';
     else if(gesture==='left') atkId='spinKick';
     else if(gesture==='right') atkId='yeop';
-    else atkId='dolryeo';
+    else atkId=(Math.hypot(enemy.x-player.x,enemy.z-player.z)<0.9)?'yeop':'dolryeo';
+  } else if(kind==='spin'){
+    if(gesture==='up') atkId='panda';
+    else if(gesture==='fwd') atkId='tornado';
+    else atkId='dwiBody';
   } else return;
 
   startAttack(player,atkId);
@@ -1064,7 +1090,7 @@ function updateFighter(f,foe,dt,t){
   else if(f.attacking&&f.attack){
     const ph=clamp(f.attack.t/f.attack.def.dur,0,1);
     target=f.attack.def.poseFn(ph);
-    if(f.attack.def===ATTACKS.highKick) targetY=Math.sin(ph*Math.PI)*12;
+    targetY=(f.attack.def.jumpY||0)*Math.sin(ph*Math.PI);
   }
   else if(f.dodgeTimer>0) target=poseDodge();
   else if(f.stunTimer>0) target=poseHurt();
@@ -1146,7 +1172,7 @@ function updateAI(f,foe,dt){
 
   if(f.stam>24&&Math.random()<D.aggr){
     let atk;
-    if(dist>1.4) atk='yeop';
+    if(dist>1.4) atk=(G.difficulty===2&&Math.random()<0.3)?'dwiBody':'yeop';
     else if(dist>1.0) atk=Math.random()<0.55?'dolryeo':'yeop';
     else {
       const rr=Math.random();
@@ -1201,7 +1227,7 @@ function updateCamera(dt){
   const midX=(player.x+enemy.x)*0.5;
   const midZ=(player.z+enemy.z)*0.5;
   const dist=Math.hypot(player.x-enemy.x,player.z-enemy.z);
-  const targetZoom=clamp(2.0/(dist+1.0),0.55,1.0);
+  const targetZoom=clamp(2.0/(dist+1.0),0.62,1.0);
 
   cam.targetX=midX;
   cam.targetZ=midZ;
@@ -1248,6 +1274,7 @@ function update(dt){
   updateAI(enemy,player,sdt);
 
   const t=G.t;
+  if(G.state==='fight'&&!player.attacking&&player.stunTimer<=0&&player.input.moveX*player.face>0.5) G.lastFwdStep=G.t;
   const px0=player.x,ex0=enemy.x;
   updateFighter(player,enemy,sdt,t);
   updateFighter(enemy,player,sdt,t);
@@ -1614,7 +1641,7 @@ function drawFighter(f){
   const cosYaw=Math.cos(yaw);
   const showingBack=cosYaw<-0.15;
   let scaleX=cosYaw*f.face*s;
-  const minSX=0.45*s;
+  const minSX=0.55*s;
   if(Math.abs(scaleX)<minSX) scaleX=(scaleX>=0?1:-1)*minSX;
   const unsq=clamp(s/Math.abs(scaleX),1,2.1);
 
@@ -1740,9 +1767,9 @@ function drawTorso(f,J,C,showingBack,unsq,yaw){
   const p4={x:p.x-nx*wp,y:p.y-ny*wp};
 
   const g=ctx.createLinearGradient(p1.x,p1.y,p4.x,p4.y);
-  g.addColorStop(0,'#9fabbd'); g.addColorStop(0.22,'#e8eefa');
-  g.addColorStop(0.42,'#ffffff'); g.addColorStop(0.72,'#dde5f2');
-  g.addColorStop(1,'#98a4b6');
+  g.addColorStop(0,'#8d99ad'); g.addColorStop(0.16,'#e2e9f3');
+  g.addColorStop(0.45,'#ffffff'); g.addColorStop(0.80,'#d3dce8');
+  g.addColorStop(1,'#87929f');
 
   ctx.beginPath();
   ctx.moveTo(p1.x,p1.y);
@@ -1771,6 +1798,21 @@ function drawTorso(f,J,C,showingBack,unsq,yaw){
     ctx.fillRect(c.x-wc*1.8,p.y-36,wc*3.6,150);
   }
 
+  ctx.fillStyle='#151923';
+  ctx.beginPath();
+  ctx.moveTo(p1.x,p1.y); ctx.lineTo(p4.x,p4.y);
+  ctx.lineTo(p4.x-ux*6,p4.y-uy*6); ctx.lineTo(p1.x-ux*6,p1.y-uy*6);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(21,25,35,0.85)'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(p1.x-ux*8,p1.y-uy*8); ctx.lineTo(p4.x-ux*8,p4.y-uy*8); ctx.stroke();
+
+  for(const sh of [J.shF,J.shB]){
+    const sc=ctx.createRadialGradient(sh.x-2,sh.y-3,1,sh.x,sh.y,9);
+    sc.addColorStop(0,'#ffffff'); sc.addColorStop(0.7,'#e8eefa'); sc.addColorStop(1,'#aeb9c9');
+    ctx.fillStyle=sc;
+    ctx.beginPath(); ctx.arc(sh.x,sh.y,8.5,0,TAU); ctx.fill();
+  }
+
   ctx.strokeStyle='#12161f';
   ctx.lineWidth=6;
   ctx.beginPath();
@@ -1790,8 +1832,8 @@ function drawTorso(f,J,C,showingBack,unsq,yaw){
     ctx.closePath();
     ctx.fillStyle='rgba(215,225,240,0.55)'; ctx.fill();
 
-    ctx.strokeStyle='rgba(25,32,48,0.92)';
-    ctx.lineWidth=5; ctx.lineCap='round';
+    ctx.strokeStyle='#151a24';
+    ctx.lineWidth=7; ctx.lineCap='round';
     ctx.beginPath(); ctx.moveTo(topA.x,topA.y); ctx.lineTo(vBot.x,vBot.y); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(topB.x,topB.y); ctx.lineTo(vBot.x,vBot.y); ctx.stroke();
 
@@ -1823,29 +1865,37 @@ function drawTorso(f,J,C,showingBack,unsq,yaw){
 
   if(showingBack){
     ctx.save();
-    ctx.scale(-unsq,1);
-    const upperY=c.y+(p.y-c.y)*0.22;
-    const midY=c.y+(p.y-c.y)*0.62;
+    ctx.scale((Math.cos(yaw)*f.face)>=0?1:-1,1);
+    const cx=(c.x+p.x)/2;
+    const upperY=c.y+(p.y-c.y)*0.14;
+    const midY=c.y+(p.y-c.y)*0.46;
     ctx.fillStyle='#0a0e18';
     ctx.textAlign='center';
     ctx.textBaseline='middle';
-    ctx.font='900 8px -apple-system,Segoe UI,Roboto,sans-serif';
     const arcText='TAEKWONDO';
-    const arcRadius=13;
-    const arcCenterY=upperY+arcRadius*0.55;
-    const startAng=-Math.PI*0.74;
-    const endAng=-Math.PI*0.26;
+    const maxArcW=30;
+    let fs=5.6;
+    ctx.font='900 '+fs+'px -apple-system,Segoe UI,Roboto,sans-serif';
+    let ws=arcText.split('').map(ch=>ctx.measureText(ch).width);
+    let tot=ws.reduce((a,b)=>a+b,0);
+    if(tot>maxArcW-5){ fs*=(maxArcW-5)/tot; ctx.font='900 '+fs+'px -apple-system,Segoe UI,Roboto,sans-serif'; ws=arcText.split('').map(ch=>ctx.measureText(ch).width); tot=ws.reduce((a,b)=>a+b,0); }
+    const track=Math.min(0.9,(maxArcW-tot)/(arcText.length-1));
+    const span=Math.max(tot+track*(arcText.length-1),maxArcW*0.6)/2;
+    let xAcc=-span;
     for(let i=0;i<arcText.length;i++){
-      const t=i/(arcText.length-1);
-      const ang=startAng+(endAng-startAng)*t;
+      const u=clamp(xAcc/span,-1,1);
       ctx.save();
-      ctx.translate(Math.cos(ang)*arcRadius,arcCenterY+Math.sin(ang)*arcRadius);
-      ctx.rotate(ang+Math.PI/2);
+      ctx.translate(cx+xAcc,upperY-4.6*(1-u*u));
+      ctx.rotate(u*0.40);
       ctx.fillText(arcText[i],0,0);
       ctx.restore();
+      xAcc+=ws[i]+track;
     }
-    ctx.font='900 17px -apple-system,Segoe UI,Roboto,sans-serif';
-    ctx.fillText('GTF',0,midY+4);
+    let gf=13.5;
+    ctx.font='900 '+gf+'px -apple-system,Segoe UI,Roboto,sans-serif';
+    const gw=ctx.measureText('GTF').width;
+    if(gw>26){ gf*=26/gw; ctx.font='900 '+gf+'px -apple-system,Segoe UI,Roboto,sans-serif'; }
+    ctx.fillText('GTF',cx,midY+5);
     ctx.restore();
   }
 
@@ -1866,7 +1916,7 @@ function drawBelt(f,J,showingBack){
 
   ctx.save();
   ctx.strokeStyle='#0b0d12';
-  ctx.lineWidth=9; ctx.lineCap='round';
+  ctx.lineWidth=11; ctx.lineCap='round';
   ctx.beginPath();
   ctx.moveTo(p.x-15,p.y+1);
   ctx.lineTo(p.x+15,p.y+1);
@@ -2333,6 +2383,13 @@ window.addEventListener('mouseup',()=>{
 });
 
 /* ========== ACTION BUTTONS ========== */
+function spinGesture(){
+  const foeDir=Math.sign(enemy.x-player.x)||1;
+  if(player.input.moveZ<-0.4) return 'up';
+  if(player.input.moveX*foeDir>0.35) return 'fwd';
+  if(G.t-G.lastFwdStep<0.55) return 'fwd';
+  return 'tap';
+}
 document.querySelectorAll('.btn.action').forEach(btn=>{
   const kind=btn.dataset.act;
   let touchData=null;
@@ -2376,7 +2433,6 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
     else if(kind==='leg'){
       if(dist<15){ playerAttack('leg','tap'); }
       else {
-        // Determine forward vs back relative to enemy position
         const enemyDir=Math.sign(enemy.x-player.x)||1;
         if(Math.abs(dy)>Math.abs(dx)){
           if(dy<-15) playerAttack('leg','up');
@@ -2387,6 +2443,11 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
           else playerAttack('leg','left');
         }
       }
+    }
+    else if(kind==='spin'){
+      if(dist<15){ playerAttack('spin',spinGesture()); }
+      else if(Math.abs(dy)>Math.abs(dx)&&dy<-15){ playerAttack('spin','up'); }
+      else { playerAttack('spin',spinGesture()); }
     }
 
     touchData=null;
@@ -2406,6 +2467,7 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
     else if(kind==='dodge'){ if(G.state==='fight'&&!G.paused) doDodge(player); }
     else if(kind==='hand'){ playerAttack('hand','tap'); }
     else if(kind==='leg'){ playerAttack('leg','tap'); }
+    else if(kind==='spin'){ playerAttack('spin',spinGesture()); }
     btn.classList.add('act');
   });
   btn.addEventListener('mouseup',(e)=>{
@@ -2425,7 +2487,7 @@ const keyMap={
   'ArrowLeft':'left','KeyA':'left',
   'ArrowUp':'up','KeyW':'up',
   'ArrowDown':'down','KeyS':'down',
-  'KeyJ':'hand','KeyK':'leg','KeyL':'dodge','Space':'dodge',
+  'KeyJ':'hand','KeyK':'leg','KeyU':'spin','KeyL':'dodge','Space':'dodge',
   'ShiftLeft':'block','ShiftRight':'block'
 };
 window.addEventListener('keydown',e=>{
@@ -2442,6 +2504,7 @@ window.addEventListener('keydown',e=>{
     if(a==='dodge') doDodge(player);
     else if(a==='hand') playerAttack('hand','tap');
     else if(a==='leg') playerAttack('leg','tap');
+    else if(a==='spin') playerAttack('spin',spinGesture());
   }
 });
 window.addEventListener('keyup',e=>{
@@ -2477,7 +2540,7 @@ function resetFighters(){
   G.trail.length=0;
   G.slowmo=0; G.slowFactor=1; G.shake=0;
   G.winner=null; G.endReason='';
-  G.paused=false;
+  G.paused=false; G.lastFwdStep=-9;
   cam.centerX=0; cam.centerZ=0;
   cam.zoom=1.0; cam.targetZoom=1.0;
   updateKDIndicators();
