@@ -2401,6 +2401,7 @@ function drawHead(f,J,C,showingBack){
   ctx.stroke();
   ctx.restore();
 
+  ctx.save();
   const skinGrad=ctx.createRadialGradient(cx+R*0.18,cy-R*0.22,2,cx,cy,R*1.15);
   skinGrad.addColorStop(0,'#f2c89f'); skinGrad.addColorStop(0.6,'#dca078'); skinGrad.addColorStop(1,'#a86b45');
   ctx.fillStyle=skinGrad;
