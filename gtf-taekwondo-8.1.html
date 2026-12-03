@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05060c">
-<title>GTF TAEKWONDO 8.0 — CAREER</title>
+<title>GTF TAEKWONDO 8.1 — CAREER</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
 html,body{width:100%;height:100%;overflow:hidden;background:#05060c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
@@ -99,6 +99,8 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
 .btn.spin{background:linear-gradient(160deg,rgba(255,170,80,.24),rgba(200,90,20,.10));border-color:rgba(255,180,90,.45);}
 .btn.spin.act{background:linear-gradient(160deg,rgba(255,180,90,.6),rgba(230,110,30,.32));box-shadow:0 0 24px rgba(255,160,70,.85);}
 .btn.spin .emo{font-size:clamp(17px,5vw,24px);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));margin-bottom:1px;}
+.btn.hd{background:linear-gradient(160deg,rgba(255,150,90,.22),rgba(200,80,20,.08));border-color:rgba(255,160,90,.42);}
+.btn.hd.act{background:linear-gradient(160deg,rgba(255,160,100,.58),rgba(220,90,30,.3));box-shadow:0 0 24px rgba(255,140,80,.85);}
 
 .screen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:24px;background:radial-gradient(circle at 50% 35%,rgba(10,18,36,0.97),rgba(3,5,12,0.99) 70%);
@@ -233,6 +235,10 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12 L14 8 V11 L21 11 V13 L14 13 V16 Z"/></svg>
       <span class="lbl">УКЛОН</span>
     </button>
+    <button class="btn action spin" data-act="spin">
+      <span class="emo">🌪️</span>
+      <span class="lbl">РАЗВОРОТ</span>
+    </button>
     <button class="btn action hand" data-act="hand">
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M6 10 h12 a2 2 0 0 1 2 2 v5 a2 2 0 0 1 -2 2 h-12 a2 2 0 0 1 -2 -2 v-5 a2 2 0 0 1 2 -2z"/>
@@ -241,20 +247,20 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
       </svg>
       <span class="lbl">РУКА</span>
     </button>
-    <button class="btn action leg" data-act="leg">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 h5 v10 q0 3 2.5 4.5 l6 2.5 v4 l-7.5-3 q-6-2.5-6-9 z"/></svg>
-      <span class="lbl">НОГА</span>
+    <button class="btn action leg" data-act="body">
+      <span class="emo">🦵</span>
+      <span class="lbl">КОРПУС</span>
     </button>
-    <button class="btn action spin" data-act="spin">
-      <span class="emo">🌪️</span>
-      <span class="lbl">РАЗВОРОТ</span>
+    <button class="btn action hd" data-act="head">
+      <span class="emo">🦶</span>
+      <span class="lbl">ГОЛОВА</span>
     </button>
   </div>
 </div>
 
 <div class="screen" id="menu" style="display:flex;">
   <div class="title">TAEKWONDO <span>GTF</span></div>
-  <div class="sub">8.0 — ПУТЬ ВОИНА</div>
+  <div class="sub">8.1 — ПУТЬ ВОИНА</div>
   <div class="modewrap">
     <button class="mbtn mode" id="btnQuick">⚡ БЫСТРЫЙ БОЙ<span class="msub">свободный спарринг · 4 судьи · экстра-раунд</span></button>
     <button class="mbtn mode gold" id="btnCareer">🥋 КАРЬЕРА<span class="msub" id="careerSub">путь к чёрному поясу · прокачка в доджанге</span></button>
@@ -317,15 +323,15 @@ canvas#game{position:fixed;inset:0;display:block;touch-action:none;}
     </div>
     <div class="instrow">
       <div class="insticon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10 h12 a2 2 0 0 1 2 2 v5 a2 2 0 0 1 -2 2 h-12 a2 2 0 0 1 -2 -2 v-5 a2 2 0 0 1 2 -2z"/></svg></div>
-      <div class="insttext"><b>РУКА</b> — серии как в UFC: тап ×1 — <span class="k">джеб</span>, ×2 — <span class="k">кросс задней рукой</span>, ×3 — <span class="k">хук</span> (окно 0.7 с). Свайп вниз: <span class="k">в корпус</span>. После тройки жмите <b>НОГА</b> — <span class="k">Доле-чаги в голову, комбо-финишер!</span></div>
+      <div class="insttext"><b>РУКА</b> — серия из 3 ударов (окно 0.8 с), локоть выпрямляется до 180°: тап ×1 — <span class="k">джеб передней рукой в голову</span>, ×2 — <span class="k">мощный кросс задней рукой</span> с разворотом плеч, ×3 — <span class="k">жёсткий хук передней</span>. После 2–3 ударов жмите <b>ГОЛОВА</b> — <span class="k">авто-финишер Доле-чаги в голову!</span></div>
     </div>
     <div class="instrow">
       <div class="insticon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 h5 v10 q0 3 2.5 4.5 l6 2.5 v4 l-7.5-3 q-6-2.5-6-9 z"/></svg></div>
-      <div class="insttext"><b>НОГА</b> — тап: <span class="k">Доле-чаги</span> в корпус (при сближении — <span class="k">Йоп-чаги</span>). Свайп вперёд: <span class="k">Йоп-чаги</span> — толчковый боковой. Свайп вверх: <span class="k">Нэрио-чаги</span> — удар топором сверху вниз в голову.</div>
+      <div class="insttext"><b>КОРПУС</b> — быстрый <span class="k">Доле-чаги в корпус</span>. Джойстик вперёд + кнопка: <span class="k">Йоп-чаги</span> — пробивной боковой, отбрасывает соперника. <b>ГОЛОВА</b> — высокий <span class="k">Доле-чаги в голову</span>. Джойстик вперёд + кнопка: <span class="k">Нэрио-чаги</span> — рубящий сверху вниз. По правилам ГТФ удары ниже пояса запрещены.</div>
     </div>
     <div class="instrow">
       <div class="insticon" style="font-size:15px;">🌪️</div>
-      <div class="insttext"><b>РАЗВОРОТ</b> — тап: <span class="k">Двит-чаги</span> (пяткой с разворота в корпус). Джойстик вверх + кнопка: <span class="k">Панда Доле-чаги</span> (вертушка в голову). Сразу после шага вперёд: <span class="k">Торнадо Доле-чаги</span> — удар в прыжке с вращением на 360°.</div>
+      <div class="insttext"><b>РАЗВОРОТ</b> — тап: <span class="k">Двит-чаги</span> — прямой толкающий удар пяткой назад в корпус, опорная нога твёрдо стоит на татами, боец поворачивается спиной с надписью TAEKWONDO GTF. Джойстик вверх или вперёд + кнопка: <span class="k">Панда Доле-чаги</span> — вертушка пяткой с разворота в голову, стоя на опорной ноге.</div>
     </div>
     <div class="instrow">
       <div class="insticon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 L20 6 V12 Q20 19 12 22 Q4 19 4 12 V6 Z"/></svg></div>
@@ -560,32 +566,36 @@ function poseDodge(){
   return {lean:-0.55,headTilt:-0.25,thighF:0.50,kneeF:0.95,thighB:-0.55,kneeB:0.55,upF:0.30,elF:1.75,upB:0.20,elB:1.85,pelvisX:-10};
 }
 function poseJab(ph){
-  let upF,elF,lean,upB,elB;
-  if(ph<0.22){const k=easeOut(ph/0.22);upF=lerp(0.55,0.68,k);elF=lerp(2.22,2.15,k);lean=lerp(0.10,0.08,k);upB=lerp(0.34,0.40,k);elB=lerp(2.34,2.28,k);}
-  else if(ph<0.42){const k=easeOut((ph-0.22)/0.20);upF=lerp(0.68,1.42,k);elF=lerp(2.15,0.12,k);lean=lerp(0.08,0.20,k);upB=0.40;elB=2.28;}
-  else{const k=easeInOut((ph-0.42)/0.58);upF=lerp(1.42,0.55,k);elF=lerp(0.12,2.22,k);lean=lerp(0.20,0.10,k);upB=lerp(0.40,0.34,k);elB=lerp(2.28,2.34,k);}
-  return {lean,headTilt:0.03,thighF:0.30,kneeF:0.50,thighB:-0.26,kneeB:0.34,upF,elF,upB,elB,pelvisX:0};
+  let upF,elF,lean,upB,elB,pelvisX;
+  if(ph<0.22){const k=easeOut(ph/0.22);upF=lerp(0.55,0.68,k);elF=lerp(2.22,2.15,k);lean=lerp(0.10,0.08,k);upB=lerp(0.34,0.40,k);elB=lerp(2.34,2.28,k);pelvisX=0;}
+  else if(ph<0.42){const k=easeOut((ph-0.22)/0.20);upF=lerp(0.68,1.50,k);elF=lerp(2.15,0.02,k);lean=lerp(0.08,0.26,k);upB=0.40;elB=2.28;pelvisX=lerp(0,3,k);}
+  else if(ph<0.58){upF=1.50;elF=0.02;lean=0.26;upB=0.40;elB=2.28;pelvisX=3;}
+  else{const k=easeInOut((ph-0.58)/0.42);upF=lerp(1.50,0.55,k);elF=lerp(0.02,2.22,k);lean=lerp(0.26,0.10,k);upB=lerp(0.40,0.34,k);elB=lerp(2.28,2.34,k);pelvisX=lerp(3,0,k);}
+  return {lean,headTilt:0.03,thighF:0.30,kneeF:0.50,thighB:-0.26,kneeB:0.34,upF,elF,upB,elB,pelvisX};
 }
 function poseCross(ph){
-  let upB,elB,upF,elF,lean;
-  if(ph<0.28){const k=easeOut(ph/0.28);upB=lerp(0.34,0.72,k);elB=lerp(2.34,2.10,k);upF=lerp(0.55,0.68,k);elF=lerp(2.22,2.10,k);lean=lerp(0.10,0.06,k);}
-  else if(ph<0.50){const k=easeOut((ph-0.28)/0.22);upB=lerp(0.72,1.52,k);elB=lerp(2.10,0.10,k);upF=lerp(0.68,0.52,k);elF=lerp(2.10,2.32,k);lean=lerp(0.06,0.32,k);}
-  else{const k=easeInOut((ph-0.50)/0.50);upB=lerp(1.52,0.34,k);elB=lerp(0.10,2.34,k);upF=lerp(0.52,0.55,k);elF=lerp(2.32,2.22,k);lean=lerp(0.32,0.10,k);}
-  return {lean,headTilt:0.03,thighF:0.30,kneeF:0.52,thighB:-0.26,kneeB:0.36,upF,elF,upB,elB,pelvisX:0};
+  let upB,elB,upF,elF,lean,pelvisX;
+  if(ph<0.28){const k=easeOut(ph/0.28);upB=lerp(0.34,0.72,k);elB=lerp(2.34,2.10,k);upF=lerp(0.55,0.68,k);elF=lerp(2.22,2.10,k);lean=lerp(0.10,0.06,k);pelvisX=0;}
+  else if(ph<0.50){const k=easeOut((ph-0.28)/0.22);upB=lerp(0.72,1.60,k);elB=lerp(2.10,0.02,k);upF=lerp(0.68,0.52,k);elF=lerp(2.10,2.32,k);lean=lerp(0.06,0.38,k);pelvisX=lerp(0,6,k);}
+  else if(ph<0.64){upB=1.60;elB=0.02;upF=0.52;elF=2.32;lean=0.38;pelvisX=6;}
+  else{const k=easeInOut((ph-0.64)/0.36);upB=lerp(1.60,0.34,k);elB=lerp(0.02,2.34,k);upF=lerp(0.52,0.55,k);elF=lerp(2.32,2.22,k);lean=lerp(0.38,0.10,k);pelvisX=lerp(6,0,k);}
+  return {lean,headTilt:0.03,thighF:0.30,kneeF:0.52,thighB:-0.26,kneeB:0.36,upF,elF,upB,elB,pelvisX};
 }
 function poseBodyPunch(ph){
-  let upF,elF,lean;
-  if(ph<0.25){const k=easeOut(ph/0.25);upF=lerp(0.55,0.72,k);elF=lerp(2.22,2.15,k);lean=lerp(0.10,0.15,k);}
-  else if(ph<0.48){const k=easeOut((ph-0.25)/0.23);upF=lerp(0.72,1.08,k);elF=lerp(2.15,0.20,k);lean=lerp(0.15,0.28,k);}
-  else{const k=easeInOut((ph-0.48)/0.52);upF=lerp(1.08,0.55,k);elF=lerp(0.20,2.22,k);lean=lerp(0.28,0.10,k);}
-  return {lean,headTilt:0.05,thighF:0.30,kneeF:0.52,thighB:-0.26,kneeB:0.34,upF,elF,upB:0.34,elB:2.34,pelvisX:0};
+  let upF,elF,lean,pelvisX;
+  if(ph<0.25){const k=easeOut(ph/0.25);upF=lerp(0.55,0.72,k);elF=lerp(2.22,2.15,k);lean=lerp(0.10,0.15,k);pelvisX=0;}
+  else if(ph<0.48){const k=easeOut((ph-0.25)/0.23);upF=lerp(0.72,1.08,k);elF=lerp(2.15,0.06,k);lean=lerp(0.15,0.30,k);pelvisX=lerp(0,2,k);}
+  else if(ph<0.60){upF=1.08;elF=0.06;lean=0.30;pelvisX=2;}
+  else{const k=easeInOut((ph-0.60)/0.40);upF=lerp(1.08,0.55,k);elF=lerp(0.06,2.22,k);lean=lerp(0.30,0.10,k);pelvisX=lerp(2,0,k);}
+  return {lean,headTilt:0.05,thighF:0.30,kneeF:0.52,thighB:-0.26,kneeB:0.34,upF,elF,upB:0.34,elB:2.34,pelvisX};
 }
 function poseHook(ph){
-  let upF,elF,lean,upB,elB;
-  if(ph<0.30){const k=easeOut(ph/0.30);upF=lerp(0.55,0.16,k);elF=lerp(2.22,2.48,k);lean=lerp(0.10,0.02,k);upB=lerp(0.34,0.55,k);elB=lerp(2.34,2.20,k);}
-  else if(ph<0.52){const k=easeOut((ph-0.30)/0.22);upF=lerp(0.16,1.62,k);elF=lerp(2.48,0.38,k);lean=lerp(0.02,0.30,k);upB=0.55;elB=2.15;}
-  else{const k=easeInOut((ph-0.52)/0.48);upF=lerp(1.62,0.55,k);elF=lerp(0.38,2.22,k);lean=lerp(0.30,0.10,k);upB=lerp(0.55,0.34,k);elB=lerp(2.15,2.34,k);}
-  return {lean,headTilt:0.03,thighF:0.32,kneeF:0.52,thighB:-0.28,kneeB:0.36,upF,elF,upB,elB,pelvisX:0};
+  let upF,elF,lean,upB,elB,pelvisX;
+  if(ph<0.30){const k=easeOut(ph/0.30);upF=lerp(0.55,0.16,k);elF=lerp(2.22,2.48,k);lean=lerp(0.10,0.02,k);upB=lerp(0.34,0.55,k);elB=lerp(2.34,2.20,k);pelvisX=0;}
+  else if(ph<0.52){const k=easeOut((ph-0.30)/0.22);upF=lerp(0.16,1.66,k);elF=lerp(2.48,0.10,k);lean=lerp(0.02,0.34,k);upB=0.55;elB=2.15;pelvisX=lerp(0,5,k);}
+  else if(ph<0.64){upF=1.66;elF=0.10;lean=0.34;upB=0.55;elB=2.15;pelvisX=5;}
+  else{const k=easeInOut((ph-0.64)/0.36);upF=lerp(1.66,0.55,k);elF=lerp(0.10,2.22,k);lean=lerp(0.34,0.10,k);upB=lerp(0.55,0.34,k);elB=lerp(2.15,2.34,k);pelvisX=lerp(5,0,k);}
+  return {lean,headTilt:0.03,thighF:0.32,kneeF:0.52,thighB:-0.28,kneeB:0.36,upF,elF,upB,elB,pelvisX};
 }
 function poseDolryeo(ph){
   let thighF,kneeF,lean,upF,elF,upB,elB,pelvisX,footF;
@@ -611,42 +621,6 @@ function poseDolryeo(ph){
     pelvisX=lerp(7,0,k); footF=lerp(1,0,k);
   }
   return {lean,headTilt:0.02,thighF,kneeF,thighB:-0.34,kneeB:0.30,upF,elF,upB,elB,pelvisX,footF};
-}
-function poseTornado(ph){
-  let thighF,kneeF,thighB,kneeB,lean,upF,elF,upB,elB,pelvisX,footF;
-  if(ph<0.25){
-    const k=easeOut(ph/0.25);
-    thighF=lerp(0.30,0.55,k); kneeF=lerp(0.50,0.95,k);
-    thighB=lerp(-0.26,-0.55,k); kneeB=lerp(0.34,0.85,k);
-    lean=lerp(0.10,0.28,k);
-    upF=lerp(0.72,0.50,k); elF=lerp(2.02,2.10,k);
-    upB=lerp(0.40,1.10,k); elB=lerp(2.40,1.80,k);
-    pelvisX=lerp(0,-5,k); footF=lerp(0,1,k);
-  } else if(ph<0.55){
-    const k=easeOut((ph-0.25)/0.30);
-    thighF=lerp(0.55,2.20,k); kneeF=lerp(0.95,3.05,k);
-    thighB=lerp(-0.55,-1.05,k); kneeB=lerp(0.85,2.35,k);
-    lean=lerp(0.28,0.05,k);
-    upF=lerp(0.50,0.30,k); elF=lerp(2.10,2.25,k);
-    upB=lerp(1.10,0.60,k); elB=lerp(1.80,2.05,k);
-    pelvisX=lerp(-5,4,k); footF=1;
-  } else if(ph<0.85){
-    const k=easeOut((ph-0.55)/0.30);
-    thighB=lerp(-1.05,1.50,k); kneeB=lerp(2.35,0.06,k);
-    thighF=lerp(2.20,1.15,k); kneeF=lerp(3.05,2.60,k);
-    lean=lerp(0.05,-0.30,k);
-    upF=0.30; elF=1.70; upB=0.90; elB=1.85;
-    pelvisX=lerp(4,8,k); footF=1;
-  } else {
-    const k=easeInOut((ph-0.85)/0.15);
-    thighF=lerp(1.10,0.30,k); kneeF=lerp(1.30,0.50,k);
-    thighB=lerp(1.52,-0.26,k); kneeB=lerp(0.08,0.34,k);
-    lean=lerp(-0.30,0.10,k);
-    upF=lerp(0.30,0.72,k); elF=lerp(1.70,2.02,k);
-    upB=lerp(0.90,0.40,k); elB=lerp(1.85,2.40,k);
-    pelvisX=lerp(8,0,k); footF=lerp(1,0,k);
-  }
-  return {lean,headTilt:0.0,thighF,kneeF,thighB,kneeB,upF,elF,upB,elB,pelvisX,footF};
 }
 function poseYeop(ph){
   let thighF,kneeF,lean,upF,elF,upB,elB,pelvisX,footF;
@@ -791,7 +765,7 @@ class Fighter{
     this.side=side; this.colors=colors; this.name=name;
     this.pose=poseIdle(0); this.belt=new Belt(); this.beltInit=false;
     this.beltC='#0b0d12'; this.beltS='#d4af37'; this.danTrim=false;
-    this.maxStam=100; this.spdMul=1; this.animMul=1; this.powMul=1; this.staMul=1;
+    this.maxStam=100; this.maxHp=250; this.spdMul=1; this.animMul=1; this.powMul=1; this.staMul=1;
     this.reset();
   }
   reset(){
@@ -801,7 +775,7 @@ class Fighter{
     this.vx=0;
     this.face=this.side<0?1:-1;
     this.bodyYaw=0;
-    this.hp=100;
+    this.hp=this.maxHp||250;
     this.stam=this.maxStam||100;
     this.stunTimer=0;
     this.hitFlash=0;
@@ -842,8 +816,7 @@ const ATTACKS={
   highKick: {name:'НЭРИО',dur:0.88,startup:0.42,dmg:17,stam:10.5,range:1.6, kind:'kick', hitType:'head',points:3,poseFn:poseHigh,     push:0.55,knockdownChance:0.50,yawPeak:0.40,jumpY:10,trailCol:'#cfe6ff'},
   spinKick: {name:'ДВИ',  dur:0.76,startup:0.30,dmg:13,stam:11,  range:1.55,kind:'kick', hitType:'head',points:3,poseFn:poseSpin,     push:0.60,counter:true,spin:true},
   dwiBody:  {name:'ДВИТ', dur:0.72,startup:0.30,dmg:12,stam:9,  range:1.6, kind:'kick', hitType:'body',points:2,poseFn:poseSpin,     push:0.95,spin:true},
-  panda:    {name:'ПАНДА',dur:0.80,startup:0.34,dmg:15,stam:11, range:1.7, kind:'kick', hitType:'head',points:3,poseFn:posePanda,    push:0.65,counter:true,spin:true,knockdownChance:0.35,trailCol:'#7fb4ff'},
-  tornado:  {name:'ТОРНАДО',dur:0.90,startup:0.42,dmg:14,stam:12,range:1.75,kind:'kick', hitType:'head',points:3,poseFn:poseTornado,push:0.70,spin:true,spinProf:0.85,knockdownChance:0.40,jumpY:32,trailCol:'#ffd76b',slowmo:true}
+  panda:    {name:'ПАНДА',dur:0.80,startup:0.34,dmg:15,stam:11, range:1.7, kind:'kick', hitType:'head',points:3,poseFn:posePanda,    push:0.65,counter:true,spin:true,knockdownChance:0.35,trailCol:'#7fb4ff'}
 };
 
 /* ========== JUDGES ========== */
@@ -920,7 +893,7 @@ function statAnimMul(){ return 1+0.035*(CAREER.spd-1); }
 
 /* ========== HELP (?) ========== */
 const HELP={
- tech:{t:'ПРИЁМЫ ТХЭКВОНДО ГТФ',b:'<b>Доле-чаги</b> — круговой удар: опорная стопа разворачивается, колено выносится вбок, затем голень хлёстко выстреливает по горизонтальной дуге подъёмом стопы.<br><br><b>Йоп-чаги</b> — боковой толкающий удар ребром/пяткой: корпус отклоняется назад, нога выстреливает по прямой.<br><br><b>Нэрио-чаги</b> — рубящий удар сверху вниз в голову.<br><br><b>Двит-чаги</b> — удар с разворота спиной: пятка летит назад строго по прямой, как поршень.<br><br><b>Панда Доле-чаги</b> — вертушка с разворота пяткой в голову.<br><br><b>Торнадо Доле-чаги</b> — прыжок с вращением 360° и круговым ударом разменной ноги. По правилам ГТФ удары наносятся только в корпус и голову.'},
+ tech:{t:'ПРИЁМЫ ТХЭКВОНДО ГТФ',b:'<b>Доле-чаги</b> — круговой удар: опорная стопа разворачивается, колено выносится вбок, затем голень хлёстко выстреливает по горизонтальной дуге подъёмом стопы.<br><br><b>Йоп-чаги</b> — боковой толкающий удар ребром/пяткой: корпус отклоняется назад, нога выстреливает по прямой.<br><br><b>Нэрио-чаги</b> — рубящий удар сверху вниз в голову.<br><br><b>Двит-чаги</b> — удар с разворота спиной: пятка летит назад строго по прямой, как поршень.<br><br><b>Панда Доле-чаги</b> — вертушка с разворота пяткой в голову, стоя на опорной ноге.<br><br>По правилам ГТФ удары наносятся только в корпус и голову, удары ниже пояса запрещены.'},
  belts:{t:'ПОЯСА ТХЭКВОНДО ГТФ',b:''}
 };
 for(const b of BELTS){
@@ -977,38 +950,25 @@ function playerAttack(kind,gesture){
   if(player.ko||player.downTimer>0)return;
   if(player.attacking||player.stunTimer>0||player.dodgeTimer>0)return;
 
+  const foeDir=Math.sign(enemy.x-player.x)||1;
+  const fwd=(player.input.moveX*foeDir>0.35);
   let atkId;
   if(kind==='hand'){
-    if(gesture==='down'){
-      atkId='bodyPunch';
-      G.comboN=0; G.comboT=0;
-    } else if(gesture==='left'||gesture==='right'){
-      atkId='cross';
-      G.comboN=2; G.comboT=0.7;
-    } else {
-      const n=(G.comboT>0)?G.comboN+1:1;
-      if(n===1) atkId='jab';
-      else if(n===2) atkId='cross';
-      else if(n===3) atkId='hook';
-      else { atkId='jab'; G.comboN=0; }
-      G.comboN=(G.comboN===0&&n>3)?1:n;
-      G.comboT=0.7;
-    }
-  } else if(kind==='leg'){
-    if(G.comboT>0&&G.comboN>=3){
-      atkId='dolryeoHead';
-      G.comboN=0; G.comboT=0;
-    } else {
-      if(gesture==='up') atkId='highKick';
-      else if(gesture==='left') atkId='spinKick';
-      else if(gesture==='right') atkId='yeop';
-      else atkId=(Math.hypot(enemy.x-player.x,enemy.z-player.z)<0.9)?'yeop':'dolryeo';
-      G.comboN=0; G.comboT=0;
-    }
+    const n=(G.comboT>0)?G.comboN+1:1;
+    if(n===1) atkId='jab';
+    else if(n===2) atkId='cross';
+    else if(n===3) atkId='hook';
+    else atkId='jab';
+    G.comboN=(n>3)?1:n;
+    G.comboT=0.8;
+  } else if(kind==='head'){
+    atkId='dolryeoHead';
+    G.comboN=0; G.comboT=0;
+  } else if(kind==='body'){
+    atkId=fwd?'yeop':'dolryeo';
+    G.comboN=0; G.comboT=0;
   } else if(kind==='spin'){
-    if(gesture==='up') atkId='panda';
-    else if(gesture==='fwd') atkId='tornado';
-    else atkId='dwiBody';
+    atkId=(gesture==='up'||gesture==='fwd'||fwd)?'panda':'dwiBody';
     G.comboN=0; G.comboT=0;
   } else return;
 
@@ -1100,7 +1060,7 @@ function tryHit(att,def){
   def.x=clamp(def.x+dir*atk.push*(blocked?0.3:1),-4.5,4.5);
 
   if(!blocked&&atk.knockdownChance&&!def.ko&&def.hp>0&&!G.count.active){
-    const lowStam=def.stam<def.maxStam*0.35, lowHp=def.hp<25;
+    const lowStam=def.stam<def.maxStam*0.35, lowHp=def.hp<def.maxHp*0.25;
     const chance=atk.knockdownChance+(att.knockBonus||0);
     if((lowStam||lowHp)&&Math.random()<chance){
       triggerKnockdown(def,att); return;
@@ -1236,8 +1196,8 @@ function startExtraRound(){
   G.state='fight';
   G.paused=false;
 
-  player.hp=clamp(player.hp+50,20,100);
-  enemy.hp=clamp(enemy.hp+50,20,100);
+  player.hp=clamp(player.hp+player.maxHp*0.5,player.maxHp*0.2,player.maxHp);
+  enemy.hp=clamp(enemy.hp+enemy.maxHp*0.5,enemy.maxHp*0.2,enemy.maxHp);
   player.stam=100;
   enemy.stam=100;
 
@@ -1442,7 +1402,7 @@ function updateAI(f,foe,dt){
     if(foe.blocking&&Math.random()<0.55) atk='bodyPunch';
     if(!D.useSpin&&atk==='spinKick') atk='dolryeo';
     if(!D.useHigh&&atk==='highKick') atk='dolryeo';
-    if(foe.hp<30&&foe.stam<30&&D.useHigh&&Math.random()<0.55) atk='highKick';
+    if(foe.hp<foe.maxHp*0.3&&foe.stam<30&&D.useHigh&&Math.random()<0.55) atk='highKick';
 
     startAttack(f,atk);
     f.aiMode='idle';
@@ -1574,7 +1534,7 @@ function update(dt){
         showBigCount(G.count.value);
         if(G.count.value>=8&&who.knockdowns<3&&!G.count.done){
           G.count.done=true;
-          who.hp=34; who.stam=62;
+          who.hp=Math.round(who.maxHp*0.34); who.stam=62;
           who.downTimer=0.6; who.downAngle=1; who.stunTimer=0.4;
           G.state='fight';
           G.count.active=false;
@@ -2634,8 +2594,8 @@ const timerEl=el('timer'),kdL=el('kdL'),kdR=el('kdR');
 const bigCountEl=el('bigCount');
 
 function updateHUD(){
-  hpL.style.width=clamp(player.hp,0,100)+'%';
-  hpR.style.width=clamp(enemy.hp,0,100)+'%';
+  hpL.style.width=clamp(player.hp/Math.max(1,player.maxHp)*100,0,100)+'%';
+  hpR.style.width=clamp(enemy.hp/Math.max(1,enemy.maxHp)*100,0,100)+'%';
   stL.style.width=clamp(player.stam/Math.max(1,player.maxStam)*100,0,100)+'%';
   stR.style.width=clamp(enemy.stam/Math.max(1,enemy.maxStam)*100,0,100)+'%';
   const t=Math.ceil(G.roundTime);
@@ -2866,6 +2826,10 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
     else if(kind==='dodge'){
       if(G.state==='fight'&&!G.paused) doDodge(player);
     }
+    else if(kind==='hand'){ playerAttack('hand'); }
+    else if(kind==='body'){ playerAttack('body'); }
+    else if(kind==='head'){ playerAttack('head'); }
+    else if(kind==='spin'){ playerAttack('spin',spinGesture()); }
   },{passive:false});
 
   btn.addEventListener('touchend',(e)=>{
@@ -2875,38 +2839,9 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
     const t=e.changedTouches[0];
     if(t.identifier!==touchData.id)return;
 
-    const dx=t.clientX-touchData.startX;
-    const dy=t.clientY-touchData.startY;
-    const dist=Math.hypot(dx,dy);
-
     btn.classList.remove('act');
 
     if(kind==='block'){ player.input.block=false; }
-    else if(kind==='dodge'){ /* triggered on touchstart */ }
-    else if(kind==='hand'){
-      if(dist<18) playerAttack('hand','tap');
-      else if(Math.abs(dy)>Math.abs(dx)) playerAttack('hand',dy>0?'down':'up');
-      else playerAttack('hand',dx<0?'left':'right');
-    }
-    else if(kind==='leg'){
-      if(dist<15){ playerAttack('leg','tap'); }
-      else {
-        const enemyDir=Math.sign(enemy.x-player.x)||1;
-        if(Math.abs(dy)>Math.abs(dx)){
-          if(dy<-15) playerAttack('leg','up');
-          else playerAttack('leg','tap');
-        } else {
-          const forward=(dx*enemyDir>0);
-          if(forward) playerAttack('leg','right');
-          else playerAttack('leg','left');
-        }
-      }
-    }
-    else if(kind==='spin'){
-      if(dist<15){ playerAttack('spin',spinGesture()); }
-      else if(Math.abs(dy)>Math.abs(dx)&&dy<-15){ playerAttack('spin','up'); }
-      else { playerAttack('spin',spinGesture()); }
-    }
 
     touchData=null;
   },{passive:false});
@@ -2923,8 +2858,9 @@ document.querySelectorAll('.btn.action').forEach(btn=>{
     SFX.init();
     if(kind==='block') player.input.block=true;
     else if(kind==='dodge'){ if(G.state==='fight'&&!G.paused) doDodge(player); }
-    else if(kind==='hand'){ playerAttack('hand','tap'); }
-    else if(kind==='leg'){ playerAttack('leg','tap'); }
+    else if(kind==='hand'){ playerAttack('hand'); }
+    else if(kind==='body'){ playerAttack('body'); }
+    else if(kind==='head'){ playerAttack('head'); }
     else if(kind==='spin'){ playerAttack('spin',spinGesture()); }
     btn.classList.add('act');
   });
@@ -2945,7 +2881,7 @@ const keyMap={
   'ArrowLeft':'left','KeyA':'left',
   'ArrowUp':'up','KeyW':'up',
   'ArrowDown':'down','KeyS':'down',
-  'KeyJ':'hand','KeyK':'leg','KeyU':'spin','KeyL':'dodge','Space':'dodge',
+  'KeyJ':'hand','KeyK':'body','KeyI':'head','KeyU':'spin','KeyL':'dodge','Space':'dodge',
   'ShiftLeft':'block','ShiftRight':'block'
 };
 window.addEventListener('keydown',e=>{
@@ -2960,8 +2896,9 @@ window.addEventListener('keydown',e=>{
   else if(a==='block') player.input.block=true;
   else if(G.state==='fight'&&!G.paused){
     if(a==='dodge') doDodge(player);
-    else if(a==='hand') playerAttack('hand','tap');
-    else if(a==='leg') playerAttack('leg','tap');
+    else if(a==='hand') playerAttack('hand');
+    else if(a==='body') playerAttack('body');
+    else if(a==='head') playerAttack('head');
     else if(a==='spin') playerAttack('spin',spinGesture());
   }
 });
